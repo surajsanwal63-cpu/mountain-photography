@@ -1,343 +1,277 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mountain Photography Portfolio</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Devbhumi Uttarakhand ka Pahad | Himalayan Photography</title>
+<meta name="claude:search" content="Himalayan photography portfolio of Uttarakhand with an editorial masonry gallery. Visitors open a photo to see its name, location, a map link and nearby photos. The owner logs in to a private admin panel to add or delete photos. Dark navy theme with warm orange accents, like a professional travel photographer's site.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0b1220;--card:#111a2e;--line:rgba(255,255,255,.1);--tx:#f1f5f9;--mut:#94a3b8;--ac:#ff8a3d;--ac2:#e52e71;--sky:#7dd3fc;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:Inter,'Segoe UI',Tahoma,sans-serif;line-height:1.5}
+.serif{font-family:'Playfair Display',Georgia,serif}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:rgba(11,18,32,.75);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav b{font-size:1.15rem;letter-spacing:.3px}nav b span{color:var(--ac)}
+nav div{display:flex;gap:18px;align-items:center}
+nav a{color:var(--mut);text-decoration:none;font-size:.95rem}nav a:hover{color:#fff}
+.pill{background:rgba(255,255,255,.08);border:1px solid var(--line);color:#fff;padding:8px 14px;border-radius:999px;font-size:.85rem;cursor:pointer;font-family:inherit}
+.pill:hover{background:rgba(255,255,255,.16)}
+.hero{position:relative;min-height:78vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px 6%;background:radial-gradient(circle at 20% 20%,#1e3a8a 0,transparent 55%),radial-gradient(circle at 85% 80%,#7c2d5a 0,transparent 50%),var(--bg);background-size:cover;background-position:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,18,32,.55),rgba(11,18,32,.9))}
+.hero>*{position:relative}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;font-size:.8rem;color:var(--ac);margin-bottom:16px}
+.hero h1{font-size:clamp(2.2rem,7vw,4.6rem);line-height:1.1;margin-bottom:16px}
+.hero p{color:#cbd5e1;font-size:1.15rem;max-width:560px}
+.cta{margin-top:30px;display:inline-block;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;text-decoration:none;padding:13px 28px;border-radius:999px;font-weight:600;box-shadow:0 10px 30px rgba(229,46,113,.35)}
+.sec{max-width:1250px;margin:0 auto;padding:70px 5% 20px}
+.sec h2{font-size:2rem;text-align:center}
+.sub{text-align:center;color:var(--mut);margin:8px 0 34px}
+.gallery{columns:3 280px;column-gap:18px}
+.card{position:relative;break-inside:avoid;margin-bottom:18px;border-radius:16px;overflow:hidden;cursor:pointer;background:var(--card);animation:up .6s both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card img{display:block;width:100%;height:auto;transition:transform .6s}
+.card:hover img{transform:scale(1.06)}
+.cap{position:absolute;inset:auto 0 0 0;padding:50px 16px 14px;background:linear-gradient(transparent,rgba(5,10,20,.9));text-align:left}
+.cap h3{font-size:1.1rem}.cap span{color:var(--sky);font-size:.85rem}
+.empty{column-span:all;text-align:center;color:var(--mut);padding:50px 0}
+.vbox{max-width:820px;margin:0 auto;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.vc{position:relative;padding-bottom:56.25%;height:0}.vc iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+footer{margin-top:80px;padding:34px 5%;text-align:center;color:var(--mut);border-top:1px solid var(--line);font-size:.9rem}
+.ov{position:fixed;inset:0;z-index:100;background:rgba(5,10,20,.88);backdrop-filter:blur(10px);display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:5vh 16px}
+.ov[hidden]{display:none}
+.panel{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.6);margin:auto}
+.panel.wide{max-width:600px}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ph h3{font-size:1.5rem}
+.x{background:none;border:0;color:var(--mut);font-size:1.8rem;cursor:pointer;line-height:1}
+.note{color:var(--mut);font-size:.9rem;margin-bottom:18px}
+label{display:block;font-size:.8rem;color:var(--mut);margin:12px 0 6px;text-transform:uppercase;letter-spacing:1px}
+input[type=text],input[type=password]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0b1220;color:#fff;font-size:1rem;outline:none;font-family:inherit}
+input:focus{border-color:var(--ac)}
+input[type=file]{width:100%;padding:16px;border:1.5px dashed rgba(255,255,255,.25);border-radius:12px;background:rgba(255,255,255,.03);color:var(--mut);font-size:.9rem}
+.btn{width:100%;margin-top:18px;padding:13px;border:0;border-radius:12px;font-weight:600;font-size:1rem;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--ac),var(--ac2));font-family:inherit}
+.btn:disabled{opacity:.6}
+.btn.g{background:rgba(255,255,255,.1);margin-top:10px}
+.err{color:#fca5a5;font-size:.9rem;min-height:1.2em;margin-top:10px}
+hr{border:0;border-top:1px solid var(--line);margin:24px 0 8px}
+.row{display:flex;gap:12px;align-items:center;padding:10px;margin-top:10px;background:rgba(255,255,255,.04);border-radius:12px}
+.row img{width:60px;height:46px;object-fit:cover;border-radius:8px}
+.row div{flex:1;min-width:0}.row b{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row small{color:var(--mut)}
+.row button{background:#7f1d1d;color:#fff;border:0;border-radius:8px;padding:7px 12px;cursor:pointer;font-family:inherit}
+#lb{flex-direction:column;align-items:center;padding:70px 16px 30px;background:rgba(3,7,15,.96)}
+#lb:not([hidden]){display:flex}
+#lbi{max-width:min(1000px,100%);max-height:64vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#lbt{font-size:1.7rem;margin-top:18px;text-align:center}
+#lbm{margin-top:6px;color:var(--sky);text-align:center}#lbm a{color:var(--ac);margin-left:8px;text-decoration:none}
+#near{margin-top:22px;text-align:center}#near h4{color:var(--mut);font-weight:500;font-size:.85rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px}
+#nearl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#nearl img{width:110px;height:80px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid transparent}#nearl img:hover{border-color:var(--ac)}
+.nv{position:fixed;top:50%;background:rgba(255,255,255,.1);border:0;color:#fff;font-size:1.6rem;width:46px;height:46px;border-radius:50%;cursor:pointer}
+#lbx{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:20px;color:#fff;font-size:2.4rem}
 
-        body {
-            background: linear-gradient(135deg, #0f172a, #1e3a8a, #0f172a);
-            color: #ffffff;
-            min-height: 100vh;
-            text-align: center;
-            padding: 20px;
-        }
-
-        /* Welcome Popup Modal with Strict Validation */
-        #welcome-modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.9);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 2000;
-            backdrop-filter: blur(12px);
-        }
-
-        .modal-box {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 40px;
-            border-radius: 24px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            text-align: center;
-            width: 380px;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
-        }
-
-        .modal-box h2 {
-            margin-bottom: 12px;
-            font-size: 1.8rem;
-            color: #fff;
-        }
-
-        .modal-box p {
-            color: #cbd5e1;
-            font-size: 0.95rem;
-            margin-bottom: 25px;
-            line-height: 1.4;
-        }
-
-        .modal-box input {
-            width: 100%;
-            padding: 12px 15px;
-            margin-bottom: 18px;
-            border-radius: 10px;
-            border: none;
-            outline: none;
-            background: rgba(255, 255, 255, 0.95);
-            font-size: 1rem;
-            color: #000;
-            box-sizing: border-box;
-        }
-
-        .modal-box button {
-            width: 100%;
-            padding: 12px;
-            background: linear-gradient(135deg, #ff8a00, #e52e71);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 1.1rem;
-            box-shadow: 0 5px 15px rgba(229, 46, 113, 0.4);
-            transition: 0.3s;
-        }
-
-        .modal-box button:hover {
-            transform: scale(1.02);
-        }
-
-        /* Header Styling */
-        header {
-            padding: 50px 0 30px 0;
-        }
-
-        h1 {
-            font-size: 2.8rem;
-            font-weight: bold;
-            background: linear-gradient(45deg, #ff8a00, #e52e71, #38bdf8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 10px;
-            text-shadow: 0 0 30px rgba(229, 46, 113, 0.3);
-        }
-
-        header p {
-            font-size: 1.25rem;
-            color: #cbd5e1;
-            letter-spacing: 1px;
-        }
-
-        /* Gallery Grid */
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            padding: 30px 40px;
-            max-width: 1200px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(10px);
-            border-radius: 24px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .photo-card {
-            background: rgba(255, 255, 255, 0.06);
-            padding: 15px;
-            border-radius: 18px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-            cursor: pointer;
-        }
-
-        .photo-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 35px rgba(56, 189, 248, 0.3);
-        }
-
-        .photo-card img {
-            width: 100%;
-            height: 230px;
-            object-fit: cover;
-            border-radius: 12px;
-            border: 2px solid rgba(255, 255, 255, 0.15);
-            transition: 0.3s;
-        }
-
-        .photo-title {
-            color: #ffffff;
-            font-size: 1.15rem;
-            font-weight: 600;
-            margin-top: 12px;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
-        }
-
-        /* Lightbox Modal (Zoom Effect when clicking photo) */
-        #lightbox {
-            display: none;
-            position: fixed;
-            z-index: 3000;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.95);
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            backdrop-filter: blur(10px);
-        }
-
-        #lightbox img {
-            max-width: 85%;
-            max-height: 75vh;
-            border-radius: 15px;
-            box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
-            border: 2px solid rgba(255, 255, 255, 0.3);
-        }
-
-        #lightbox-caption {
-            color: #fff;
-            margin-top: 15px;
-            font-size: 1.3rem;
-            font-weight: bold;
-        }
-
-        #lightbox-close {
-            position: absolute;
-            top: 25px;
-            right: 35px;
-            color: #fff;
-            font-size: 2.5rem;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        #lightbox-close:hover {
-            color: #ff8a00;
-        }
-
-        /* Video Section */
-        .video-section {
-            margin: 50px auto 20px auto;
-            max-width: 800px;
-            padding: 0 20px;
-        }
-
-        .video-box {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 20px;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-
-        .video-box h3 {
-            margin-bottom: 15px;
-            font-size: 1.5rem;
-            color: #38bdf8;
-        }
-
-        .video-container {
-            position: relative;
-            width: 100%;
-            padding-bottom: 56.25%;
-            height: 0;
-        }
-
-        .video-container iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border-radius: 12px;
-            border: none;
-        }
-
-        /* Footer */
-        footer {
-            margin-top: 60px;
-            padding: 25px;
-            background: rgba(0, 0, 0, 0.5);
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            font-size: 0.95rem;
-            color: #94a3b8;
-        }
-    </style>
+.chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:28px}
+.chip{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--mut);padding:8px 18px;border-radius:999px;cursor:pointer;font-family:inherit;font-size:.9rem}
+.chip.on,.chip:hover{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-color:transparent}
+.tag{position:absolute;top:12px;left:12px;background:rgba(5,10,20,.7);backdrop-filter:blur(6px);font-size:.75rem;padding:4px 10px;border-radius:999px}
+.stats{display:flex;gap:34px;margin-top:34px;justify-content:center;flex-wrap:wrap}
+.stats div{text-align:center}.stats b{display:block;font-size:2rem;color:var(--ac)}.stats span{font-size:.8rem;color:var(--mut);text-transform:uppercase;letter-spacing:2px}
+.about{max-width:760px;margin:0 auto;text-align:center;color:#cbd5e1;font-size:1.1rem;line-height:1.9;white-space:pre-line}
+.cbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.cb{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff;padding:14px 28px;border-radius:999px;font-weight:600}
+.cb.wa{background:#16a34a}.cb.ig{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)}
+#wafab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;width:58px;height:58px;border-radius:50%;background:#16a34a;display:flex;align-items:center;justify-content:center;font-size:1.7rem;text-decoration:none;box-shadow:0 10px 30px rgba(22,163,74,.5)}
+#wafab[hidden]{display:none}
+select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0b1220;color:#fff;font-size:1rem;font-family:inherit;outline:none}
+textarea{min-height:80px;resize:vertical}
+#lbs{max-width:640px;margin-top:10px;color:#cbd5e1;text-align:center;line-height:1.7}
+#lbc{margin-top:12px;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--ac)}
+</style>
 </head>
 <body>
+<nav>
+  <b class="serif">Pahad<span>.</span></b>
+  <div><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#video" id="vlink" hidden>Video</a><button class="pill" id="abtn">🔒 Admin</button></div>
+</nav>
 
-    <!-- Welcome Popup Modal (Strict Validation) -->
-    <div id="welcome-modal">
-        <div class="modal-box">
-            <h2>Welcome</h2>
-            <p>Please enter your name and 10-digit mobile number to proceed.</p>
-            
-            <form onsubmit="validateAndOpen(event)">
-                <input type="text" id="user-name" placeholder="Enter your name" required>
-                <input type="tel" id="user-phone" placeholder="Enter 10-digit mobile number" required>
-                <button type="submit">Submit</button>
-            </form>
-        </div>
-    </div>
+<section class="hero" id="hero">
+  <div class="eyebrow">Himalayan Photography</div>
+  <h1 class="serif">Devbhumi Uttarakhand<br>ka Pahad</h1>
+  <p>म्यारा खूबसूरत पहाड़ 🫶🏼🧿 — mere camera se dekhi hui Himalaya ki kahaniyan.</p>
+  <a class="cta" href="#gallery">Photos dekho ↓</a>
+  <div class="stats"><div><b id="s1">0</b><span>Photos</span></div><div><b id="s2">0</b><span>Locations</span></div><div><b id="s3">0</b><span>Categories</span></div></div>
+</section>
 
-    <!-- Lightbox Zoom Modal -->
-    <div id="lightbox" onclick="closeLightbox()">
-        <span id="lightbox-close">&times;</span>
-        <img id="lightbox-img" src="" alt="Zoomed Photo">
-        <div id="lightbox-caption"></div>
-    </div>
+<section class="sec" id="gallery">
+  <h2 class="serif">Gallery</h2>
+  <p class="sub" id="count"></p>
+  <div class="chips" id="chips"></div>
+  <div class="gallery" id="gal"></div>
+</section>
 
-    <!-- Website Header with New Heading -->
-    <header>
-        <h1>Devbhumi Uttarakhand ka Pahad</h1>
-        <p>म्यारा खूबसूरत पहाड़ 🫶🏼🧿</p>
-    </header>
+<section class="sec" id="about">
+  <h2 class="serif">Mere baare mein</h2><p class="sub" id="aname"></p>
+  <p class="about" id="atext"></p>
+</section>
 
-    <!-- Photo Gallery with Click to Zoom -->
-    <div class="gallery">
-        <div class="photo-card" onclick="openLightbox('https://github.com/user-attachments/assets/87960138-dadc-4f17-817a-97ba57c9e5fe', 'Dumak Valley View')">
-            <img src="https://github.com/user-attachments/assets/87960138-dadc-4f17-817a-97ba57c9e5fe" alt="Dumak Valley">
-            <p class="photo-title">Rudarnath❤️</p>
-        </div>
-        <div class="photo-card" onclick="openLightbox('https://github.com/user-attachments/assets/8421f556-7a30-47ab-b8ea-384590d9a0ec', 'Snow Mountain Sunrise')">
-            <img src="https://github.com/user-attachments/assets/8421f556-7a30-47ab-b8ea-384590d9a0ec" alt="Sunrise">
-            <p class="photo-title">Rudarnath🙇‍♂️</p>
-        </div>
-        <div class="photo-card" onclick="openLightbox('https://github.com/user-attachments/assets/7c3a5f22-f59b-4876-984e-4e7c16870f06', 'Himalayan Ranges')">
-            <img src="https://github.com/user-attachments/assets/7c3a5f22-f59b-4876-984e-4e7c16870f06" alt="Ranges">
-            <p class="photo-title">laal mati🏔️</p>
-        </div>
-        <div class="photo-card" onclick="openLightbox('https://github.com/user-attachments/assets/05c6daad-3bae-4529-806b-3b0b66e9bd98', 'Green Hills & Clouds')">
-            <img src="https://github.com/user-attachments/assets/05c6daad-3bae-4529-806b-3b0b66e9bd98" alt="Green Hills">
-            <p class="photo-title">toli taal🏔️❤️</p>
-        </div>
-      
- </div>
-     
+<section class="sec" id="contact">
+  <h2 class="serif">Contact</h2><p class="sub">Photography, trek ya prints ke liye sampark karo</p>
+  <div class="cbtns" id="cbtns"></div>
+</section>
 
-    <!-- Video Section -->
-    <div class="video-section">
-        <div class="video-box">
-            <h3>Mountain Vibes</h3>
-            <div class="video-container">
-                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Mountain Video" allowfullscreen></iframe>
-            </div>
-        </div>
-    </div>
+<section class="sec" id="video" hidden>
+  <h2 class="serif">Mountain Vibes</h2><p class="sub">Pahad ki ek jhalak</p>
+  <div class="vbox"><div class="vc" id="vc"></div></div>
+</section>
 
-    <!-- Footer -->
-    <footer>
-        <p>© 2026 Mountain Photography | Designed with ❤️🙇‍♂️</p>
-    </footer>
+<a id="wafab" href="#" target="_blank" rel="noopener" hidden aria-label="WhatsApp">💬</a>
+<footer>© 2026 Mountain Photography · Designed with ❤️🙇‍♂️</footer>
 
-    <!-- JavaScript for Validation & Lightbox Zoom -->
-    <script>
-        function validateAndOpen(event) {
-            event.preventDefault();
-            var phone = document.getElementById('user-phone').value;
-            var mobileRegex = /^[6-9]\d{9}$/;
-            
-            if(mobileRegex.test(phone)) {
-                document.getElementById('welcome-modal').style.display = 'none';
-            } else {
-                alert('Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9!');
-            }
-        }
+<div class="ov" id="lb" hidden>
+  <button class="x" id="lbx" aria-label="Close">&times;</button>
+  <button class="nv" id="lp2" style="left:14px" aria-label="Previous">‹</button>
+  <button class="nv" id="ln2" style="right:14px" aria-label="Next">›</button>
+  <img id="lbi" alt="">
+  <div class="serif" id="lbt"></div><div id="lbm"></div><div id="lbc"></div><div id="lbs"></div>
+  <div id="near" hidden><h4>Aaspaas ki photos</h4><div id="nearl"></div></div>
+</div>
 
-        function openLightbox(imgSrc, captionText) {
-            document.getElementById('lightbox').style.display = 'flex';
-            document.getElementById('lightbox-img').src = imgSrc;
-            document.getElementById('lightbox-caption').innerText = captionText;
-        }
+<div class="ov" id="login" hidden>
+  <div class="panel">
+    <div class="ph"><h3 class="serif">Admin Login</h3><button class="x" id="lc" type="button" aria-label="Close">&times;</button></div>
+    <p class="note">Sirf website owner ke liye. Ek baar login karne ke baad ye device yaad rakhega.</p>
+    <form id="lf" method="post" action="#">
+      <label for="ln">Name</label>
+      <input type="text" id="ln" name="username" autocomplete="username" required>
+      <label for="lpw">Password</label>
+      <input type="password" id="lpw" name="password" autocomplete="current-password" required>
+      <div class="err" id="le"></div>
+      <button class="btn" type="submit">Login</button>
+    </form>
+  </div>
+</div>
 
-        function closeLightbox() {
-            document.getElementById('lightbox').style.display = 'none';
-        }
-    </script>
-</body>
-</html>
+<div class="ov" id="admin" hidden>
+  <div class="panel wide">
+    <div class="ph"><h3 class="serif">Admin Panel</h3><button class="x" id="ax" type="button" aria-label="Close">&times;</button></div>
+    <p class="note">Nayi photo add karo. Save hote hi website update ho jayegi.</p>
+    <form id="af">
+      <label>Photo ka naam</label><input type="text" id="pn" required placeholder="e.g. Tungnath Sunrise">
+      <label>Location</label><input type="text" id="pl" required placeholder="e.g. Tungnath, Rudraprayag">
+      <label>Category</label><select id="pc"><option>Trek</option><option>Lake</option><option>Temple</option><option>Valley</option><option>Snow</option><option>Village</option><option>Other</option></select>
+      <label>Chhoti kahani (optional)</label><textarea id="pst" placeholder="Is jagah ke baare mein 1-2 line"></textarea>
+      <label>Main photo</label><input type="file" id="pf" accept="image/*" required>
+      <label>Aaspaas ki photos (optional, kai chuno)</label><input type="file" id="pnr" accept="image/*" multiple>
+      <div class="err" id="ae"></div>
+      <button class="btn" id="asv" type="submit">Add &amp; Publish</button>
+    </form>
+    <hr>
+    <label>Saved photos</label>
+    <div id="list"></div>
+    <hr>
+    <label>Website settings</label>
+    <input type="text" id="sn" placeholder="Tera naam (e.g. Suraj Sanwal)" style="margin-bottom:10px">
+    <textarea id="sa" placeholder="About: apne baare mein likho" style="margin-bottom:10px"></textarea>
+    <input type="text" id="sw" placeholder="WhatsApp number (e.g. 919876543210)" style="margin-bottom:10px">
+    <input type="text" id="si" placeholder="Instagram username (e.g. suraj_pahadi)">
+    <button class="btn g" id="ssv" type="button">Save settings</button>
+    <hr>
+    <label>Video (YouTube ID, optional)</label>
+    <input type="text" id="vid" placeholder="e.g. dQw4w9WgXcQ">
+    <button class="btn g" id="vsv" type="button">Save video</button>
+    <button class="btn g" id="lo" type="button">Logout</button>
+  </div>
+</div>
+
+<script type="application/json" id="data">{"photos":[],"video":"","site":{"name":"","about":"","wa":"","ig":""}}</script>
+<script>
+const SRC = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+const $ = id => document.getElementById(id);
+let data = {photos:[], video:"", site:{name:"",about:"",wa:"",ig:""}};
+try { data = JSON.parse($("data").textContent); } catch(e) {}
+data.site = data.site || {name:"",about:"",wa:"",ig:""};
+let fcat = "All", view = [];
+function el(t, c, x) { const n = document.createElement(t); if (c) n.className = c; if (x) n.textContent = x; return n; }
+
+let cur = -1;
+function render() {
+  const P = data.photos, S = data.site, g = $("gal"); g.replaceChildren();
+  const cats = [...new Set(P.map(p => p.cat).filter(Boolean))];
+  if (fcat !== "All" && !cats.includes(fcat)) fcat = "All";
+  view = P.filter(p => fcat === "All" || p.cat === fcat);
+  $("s1").textContent = P.length; $("s2").textContent = new Set(P.map(p => p.loc)).size; $("s3").textContent = cats.length;
+  $("count").textContent = P.length ? "Pahad ki " + P.length + " yaadein" : "";
+  const ch = $("chips"); ch.replaceChildren();
+  if (cats.length > 1) ["All", ...cats].forEach(c => { const x = el("button", "chip" + (c === fcat ? " on" : ""), c); x.type = "button"; x.onclick = () => { fcat = c; render(); }; ch.append(x); });
+  if (!P.length) g.append(el("p", "empty", "Abhi photos upload ho rahi hain. Jaldi wapas aana! 🏔️"));
+  view.forEach((p, i) => {
+    const c = el("div", "card"), im = el("img"), cap = el("div", "cap");
+    im.src = p.img; im.alt = p.name + " - " + p.loc; im.loading = "lazy"; c.style.animationDelay = Math.min(i, 8) * 60 + "ms";
+    cap.append(el("h3", "serif", p.name), el("span", "", "📍 " + p.loc)); c.append(im, cap);
+    if (p.cat) c.append(el("div", "tag", p.cat));
+    c.onclick = () => openLb(i); g.append(c);
+  });
+  const h = $("hero");
+  if (P[0]) h.style.backgroundImage = 'url("' + P[0].img + '")';
+  $("aname").textContent = S.name || "";
+  $("atext").textContent = S.about || "Himalaya ka ek chhota sa musafir. Pahad, jheel aur gaon ki kahaniyan apne camera mein sametta hoon.";
+  const cb = $("cbtns"); cb.replaceChildren();
+  const wa = (S.wa || "").replace(/\D/g, ""), ig = (S.ig || "").replace(/[^\w.]/g, "");
+  if (wa) { const a = el("a", "cb wa", "💬 WhatsApp"); a.href = "https://wa.me/" + wa; a.target = "_blank"; a.rel = "noopener"; cb.append(a); }
+  if (ig) { const a = el("a", "cb ig", "📸 Instagram"); a.href = "https://instagram.com/" + ig; a.target = "_blank"; a.rel = "noopener"; cb.append(a); }
+  if (!wa && !ig) cb.append(el("p", "sub", "Jaldi hi contact details yahan aayengi."));
+  const f = $("wafab"); f.hidden = !wa; if (wa) f.href = "https://wa.me/" + wa;
+  $("sn").value = S.name || ""; $("sa").value = S.about || ""; $("sw").value = S.wa || ""; $("si").value = S.ig || "";
+  const l = $("list"); l.replaceChildren();
+  P.forEach((p, i) => {
+    const r = el("div", "row"), im = el("img"), d = el("div"), b = el("button", "", "Delete");
+    im.src = p.img; d.append(el("b", "", p.name), el("small", "", p.loc)); b.type = "button";
+    b.onclick = async () => { if (b.dataset.s) { data.photos.splice(i, 1); await save(); } else { b.dataset.s = 1; b.textContent = "Pakka?"; } };
+    r.append(im, d, b); l.append(r);
+  });
+  $("vid").value = data.video || "";
+  const ok = data.video && /^[\w-]{6,20}$/.test(data.video);
+  $("video").hidden = !ok; $("vlink").hidden = !ok; $("vc").replaceChildren();
+  if (ok) { const x = el("iframe"); x.src = "https://www.youtube.com/embed/" + data.video; x.allowFullscreen = true; x.title = "Mountain Video"; $("vc").append(x); }
+}
+function openLb(i) {
+  const n = view.length; if (!n) return; cur = (i + n) % n; const p = view[cur];
+  $("lbi").src = p.img; $("lbt").textContent = p.name; $("lbc").textContent = p.cat || ""; $("lbs").textContent = p.story || "";
+  const m = $("lbm"); m.replaceChildren(document.createTextNode("📍 " + p.loc));
+  const a = el("a", "", "Map ↗"); a.href = "https://www.google.com/maps/search/" + encodeURIComponent(p.loc); a.target = "_blank"; a.rel = "noopener"; m.append(a);
+  const nl = $("nearl"); nl.replaceChildren();
+  (p.near || []).forEach(u => { const x = el("img"); x.src = u; x.onclick = () => { $("lbi").src = u; }; nl.append(x); });
+  $("near").hidden = !(p.near && p.near.length);
+  $("lb").hidden = false; document.body.style.overflow = "hidden";
+}
+function closeLb() { $("lb").hidden = true; document.body.style.overflow = ""; }
+$("lbx").onclick = closeLb;
+$("lp2").onclick = () => openLb(cur - 1);
+$("ln2").onclick = () => openLb(cur + 1);
+document.addEventListener("keydown", e => {
+  if ($("lb").hidden) return;
+  if (e.key === "Escape") closeLb(); if (e.key === "ArrowLeft") openLb(cur - 1); if (e.key === "ArrowRight") openLb(cur + 1);
+});
+
+/* Admin login: UI gate only; real protection = only the owner can publish */
+const HASH = "7d99a3c03a97aea5ceed5e8df0839543fd32809a867aadbea548586406e6f67d";
+async function sha(s) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+function remembered() { try { return localStorage.getItem("adm") === HASH; } catch (e) { return false; } }
+$("abtn").onclick = () => { if (remembered()) $("admin").hidden = false; else { $("le").textContent = ""; $("login").hidden = false; } };
+$("lc").onclick = () => { $("login").hidden = true; };
+$("ax").onclick = () => { $("admin").hidden = true; };
+$("lf").onsubmit = async e => {
+  e.preventDefault();
+  try {
+    const h = await sha($("ln").value.trim().toLowerCase() + "|" + $("lpw").value.trim());
+    if (h === HASH) {
+      try { localStorage.setItem("adm", HASH); } catch (x) {}
+      $("login").hidden = true; $("admin").hidden = false; $("lpw").value = "";
+    } else $("le").textContent = "Name ya password galat hai.";
+  } catch (err) { $("le").textContent = "Login yahan available nahi hai."; }
+};
+$("lo").onclick = () => { try { localStorage.removeItem("adm"); } catch (e) {} $("admin").hidden =
