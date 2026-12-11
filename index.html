@@ -87,12 +87,16 @@ textarea{min-height:80px;resize:vertical}
 #lbs{max-width:640px;margin-top:10px;color:#cbd5e1;text-align:center;line-height:1.7}
 #lbc{margin-top:12px;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--ac)}
 </style>
-<style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style></head>
+<style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><script>
+window.__err = function (m) { var d = document.getElementById('errbar'); if (!d) { d = document.createElement('div'); d.id = 'errbar'; d.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:9999;background:#b91c1c;color:#fff;padding:10px;font:14px sans-serif;text-align:center'; document.body.appendChild(d); } d.textContent = m; };
+window.addEventListener('error', function (e) { window.__err('Error: ' + e.message + ' (line ' + e.lineno + ')'); });
+</script>
+</head>
 <body>
 <noscript><div style="background:#b91c1c;color:#fff;padding:12px;text-align:center">JavaScript band hai. Is page ko seedha Chrome ya Safari browser mein kholo (file preview ya WhatsApp/Drive viewer mein nahi).</div></noscript>
 <nav>
   <b class="serif">Pahad<span>.</span></b>
-  <div><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#video" id="vlink" hidden="">Video</a><button class="pill" id="abtn">🔒 Admin</button></div>
+  <div><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#video" id="vlink" hidden="">Video</a><button class="pill" id="abtn" onclick="if(!window.__ready)window.__err('Script chali hi nahi. Page ko Ctrl+Shift+R se refresh karo.')">🔒 Admin</button></div>
 </nav>
 
 <section class="hero" id="hero">
@@ -258,14 +262,3 @@ document.addEventListener("keydown", e => {
 const HASH = "7d99a3c03a97aea5ceed5e8df0839543fd32809a867aadbea548586406e6f67d";
 function sha(s) {
   const b = [...new TextEncoder().encode(s)], l = b.length * 8;
-  b.push(128); while (b.length % 64 !== 56) b.push(0);
-  for (let i = 7; i >= 0; i--) b.push(i > 3 ? 0 : (l >>> (i * 8)) & 255);
-  const K = [], H = []; let n = 2;
-  for (let c = 0; c < 64; n++) {
-    let p = 1; for (let d = 2; d * d <= n; d++) if (n % d === 0) { p = 0; break; }
-    if (p) { if (c < 8) H[c] = (Math.sqrt(n) % 1) * 4294967296 | 0; K[c++] = (Math.cbrt(n) % 1) * 4294967296 | 0; }
-  }
-  const r = (x, k) => (x >>> k) | (x << (32 - k));
-  for (let o = 0; o < b.length; o += 64) {
-    const w = [];
-    for (let i = 0; i < 16; i++) w[i] = (b[o + 4 * i] << 24) | (b[o + 4
