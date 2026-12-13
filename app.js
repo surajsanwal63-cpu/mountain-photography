@@ -123,22 +123,44 @@ function shrink(file, max, wm) {
     im.src = u;
   });
 }
+function say(t, ok) { const s = $("st"); s.textContent = t; s.style.color = ok === false ? "#fca5a5" : "#86efac"; s.scrollIntoView({block: "nearest"}); }
+function b64(str) {
+  const u = new TextEncoder().encode(str); let s = "";
+  for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768));
+  return btoa(s);
+}
+function getTok() { try { return localStorage.getItem("ghtok") || ""; } catch (e) { return ""; } }
 async function save() {
   let a = null;
   try { a = (typeof claude !== "undefined") ? await claude.use("artifact") : null; } catch (e) {}
   const json = JSON.stringify(data).replace(/</g, "\\u003c");
   const html = SRC.replace(/(<script type="application\/json" id="data">)[\s\S]*?(<\/script>)/, (m, x, y) => x + json + y);
   if (a) {
-    try { await a.publish(html); } catch (e) { $("ae").textContent = "Save nahi hua: " + (e.message || e.code || "error") + " (apne Claude account se login rakho)"; }
+    try { await a.publish(html); } catch (e) { say("Save nahi hua: " + (e.message || e.code || "error"), false); }
     return;
   }
-  /* GitHub / normal hosting: updated file download hoti hai */
+  const tok = getTok();
+  if (tok) {
+    const owner = location.hostname.split(".")[0], repo = location.pathname.split("/")[1] || "";
+    const url = "https://api.github.com/repos/" + owner + "/" + repo + "/contents/index.html";
+    const hd = {Authorization: "Bearer " + tok, Accept: "application/vnd.github+json", "Content-Type": "application/json"};
+    try {
+      say("GitHub par save ho raha hai...");
+      const r1 = await fetch(url, {headers: hd, cache: "no-store"});
+      if (!r1.ok) throw new Error("GitHub se file nahi mili (" + r1.status + "). Token aur repository check karo.");
+      const sha = (await r1.json()).sha;
+      const r2 = await fetch(url, {method: "PUT", headers: hd, body: JSON.stringify({message: "Update from admin panel", content: b64(html), sha: sha})});
+      if (!r2.ok) throw new Error("Save fail (" + r2.status + "). Token mein Contents: Read and write permission do.");
+      render();
+      say("✅ Save ho gaya! 1-2 minute mein sabko dikhega.");
+    } catch (e) { say(e.message, false); }
+    return;
+  }
   render();
   const u = URL.createObjectURL(new Blob([html], {type: "text/html"})), l = document.createElement("a");
   l.href = u; l.download = "index.html"; document.body.append(l); l.click(); l.remove();
   setTimeout(() => URL.revokeObjectURL(u), 3000);
-  $("ae").style.color = "#86efac";
-  $("ae").textContent = "Naya index.html download ho gaya. Ise GitHub par upload karke purani file replace kar do.";
+  say("Token nahi laga hai, isliye save nahi hua, sirf index.html download hui. Neeche GitHub token laga do.", false);
 }
 $("af").onsubmit = async e => {
   e.preventDefault(); $("ae").style.color = ""; $("ae").textContent = ""; $("asv").disabled = true; $("asv").textContent = "Uploading...";
@@ -160,5 +182,13 @@ $("vsv").onclick = async () => { data.video = $("vid").value.trim(); await save(
     if ($(f).reportValidity()) $(f).onsubmit(e);
   });
 });
+function tokUi() { $("gts").textContent = getTok() ? "✅ Token laga hua hai" : "Token abhi nahi laga hai"; }
+$("gtsv").onclick = () => {
+  const v = $("gt").value.trim();
+  try { if (v) { localStorage.setItem("ghtok", v); $("gt").value = ""; say("Token save ho gaya. Ab photo ya details seedha GitHub par save hongi."); } else { localStorage.removeItem("ghtok"); say("Token hata diya."); } }
+  catch (e) { say("Token is browser mein save nahi ho paya.", false); }
+  tokUi();
+};
+tokUi();
 render();
 window.__ready = true;
